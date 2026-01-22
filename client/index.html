@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function() {
+        const theme = localStorage.getItem('theme');
+        const html = document.documentElement;
+        if (theme === 'light') {
+          html.classList.remove('dark');
+          html.style.colorScheme = 'light';
+        } else if (theme === 'dark' || window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          html.classList.add('dark');
+          html.style.colorScheme = 'dark';
+        } else {
+          html.classList.remove('dark');
+          html.style.colorScheme = 'light';
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/tasawar-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tasawar - Islamic Video Platform for spreading beneficial knowledge. Ad-free, donation-supported." />
+    <title>Tasawar - Islamic Video Platform</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
